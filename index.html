@@ -4,7 +4,7 @@ HTML
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control System — Klima uređaji i Video nadzor</title>
+  <title>Control System — Naše usluge</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,30 +14,30 @@ HTML
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background-color: #091526;
+      background-color: #081322;
       color: #f4f7fb;
       line-height: 1.6;
       min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, #07101d 0%, #122b4d 100%);
-      padding: 40px 20px 34px;
+      background: linear-gradient(135deg, #060e1a 0%, #112a4b 100%);
+      padding: 36px 20px 30px;
       text-align: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .logo-wrap {
+    .brand-logo {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .logo-box {
-      width: 78px;
-      height: 78px;
+    .logo-mark {
+      width: 92px;
+      height: 76px;
       border-radius: 18px;
       background: rgba(30, 136, 229, 0.16);
       border: 1px solid rgba(100, 181, 246, 0.45);
@@ -55,109 +55,111 @@ HTML
 
     header p {
       color: #c7d6ea;
-      font-size: 1.02rem;
-      margin-bottom: 18px;
-    }
-
-    .call-btn {
-      display: inline-block;
-      background-color: #1e88e5;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 11px 22px;
-      border-radius: 7px;
-    }
-
-    .call-btn:hover {
-      background-color: #1565c0;
+      font-size: 1rem;
     }
 
     main {
-      max-width: 900px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 32px 20px 56px;
+      padding: 30px 20px 52px;
     }
 
-    .section-heading {
-      font-size: 1.2rem;
+    .section-title {
+      font-size: 1.45rem;
       color: #90caf9;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       text-align: center;
     }
 
-    .selector-grid {
+    .services-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     @media (max-width: 640px) {
-      .selector-grid {
+      .services-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .service-btn {
-      width: 100%;
-      text-align: left;
-      background-color: #11233c;
-      border: 2px solid rgba(144, 202, 249, 0.25);
+    .service-card {
+      background-color: #10223a;
+      border: 1px solid rgba(144, 202, 249, 0.28);
       border-radius: 12px;
       padding: 20px;
+      text-align: left;
       color: #ffffff;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .service-btn:hover {
+    .service-card:hover {
+      transform: translateY(-2px);
       border-color: #64b5f6;
-      background-color: #162c4b;
+      background-color: #152b49;
     }
 
-    .service-btn.active {
-      border-color: #42a5f5;
-      background-color: #173257;
-      box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.25);
-    }
-
-    .service-btn-title {
+    .service-card-title {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: bold;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
-    .service-btn-sub {
+    .service-card-desc {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #b7c9e2;
     }
 
-    .panel {
+    .detail-box {
       display: none;
-      background-color: #11233c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #10223a;
+      border: 1px solid rgba(100, 181, 246, 0.35);
       border-radius: 12px;
       padding: 24px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    .panel.active {
+    .detail-box.active {
       display: block;
     }
 
-    .panel h2 {
-      font-size: 1.4rem;
-      color: #64b5f6;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
     }
 
-    .price-row {
+    .detail-header h2 {
+      font-size: 1.35rem;
+      color: #64b5f6;
+    }
+
+    .back-btn {
+      background-color: #1e88e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background-color: #1565c0;
+    }
+
+    .price-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -167,52 +169,93 @@ HTML
       flex-wrap: wrap;
     }
 
-    .price-row:last-child {
+    .price-item:last-child {
       border-bottom: none;
     }
 
-    .item-name {
+    .price-name {
       font-weight: bold;
       color: #ffffff;
     }
 
-    .item-sub {
+    .price-sub {
       display: block;
       font-size: 0.88rem;
       color: #b7c9e2;
     }
 
-    .item-price {
+    .price-val {
       font-weight: bold;
       color: #90caf9;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
     }
 
-    .brand-highlight {
-      font-size: 1.15rem;
+    .dahua-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background-color: #0b182a;
+      border: 1px solid rgba(100, 181, 246, 0.25);
+      border-radius: 10px;
+      padding: 18px;
+      flex-wrap: wrap;
+    }
+
+    .dahua-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #b71c1c;
       color: #ffffff;
-      background: rgba(30, 136, 229, 0.16);
-      border-left: 4px solid #42a5f5;
-      padding: 14px 16px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .contact-box {
-      text-align: center;
-      background-color: #0e1e34;
-      border: 1px solid rgba(100, 181, 246, 0.35);
-      border-radius: 12px;
-      padding: 24px 18px;
-    }
-
-    .phone-link {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 1.45rem;
       font-weight: bold;
-      color: #64b5f6;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+
+    .dahua-text {
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .contact-section {
+      background-color: #0e1d32;
+      border: 1px solid rgba(144, 202, 249, 0.28);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: 1.3rem;
+      color: #90caf9;
+      margin-bottom: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background-color: #142b48;
+      color: #ffffff;
       text-decoration: none;
+      border: 1px solid rgba(100, 181, 246, 0.4);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: bold;
+      font-size: 0.98rem;
+    }
+
+    .contact-link:hover {
+      background-color: #1e88e5;
+      border-color: #1e88e5;
     }
 
     footer {
@@ -225,81 +268,139 @@ HTML
 </head>
 <body>
   <header>
-    <div class="logo-wrap">
-      <div class="logo-box" aria-hidden="true">
-        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="10" width="36" height="16" rx="4" stroke="#64B5F6" stroke-width="2.6" />
-          <line x1="12" y1="20" x2="36" y2="20" stroke="#90CAF9" stroke-width="2.2" stroke-linecap="round" />
-          <circle cx="24" cy="35" r="5.5" stroke="#64B5F6" stroke-width="2.5" />
-          <circle cx="24" cy="35" r="2" fill="#90CAF9" />
+    <div class="brand-logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="76" height="58" viewBox="0 0 84 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fotoaparat / kamera levo -->
+          <rect x="6" y="18" width="34" height="24" rx="5" stroke="#64B5F6" stroke-width="2.6" />
+          <rect x="13" y="13" width="12" height="5" rx="2" stroke="#64B5F6" stroke-width="2.2" />
+          <circle cx="23" cy="30" r="7" stroke="#90CAF9" stroke-width="2.4" />
+          <circle cx="23" cy="30" r="2.8" fill="#64B5F6" />
+
+          <!-- Propeler desno -->
+          <circle cx="62" cy="32" r="14" stroke="#64B5F6" stroke-width="2.2" stroke-dasharray="4 3" />
+          <circle cx="62" cy="32" r="4" fill="#90CAF9" />
+          <path d="M62 28C62 21 67 19 67 24C67 27 65 29 62 29Z" fill="#64B5F6" />
+          <path d="M65 34C71 37 70 43 65 40C63 38 63 36 64 34Z" fill="#64B5F6" />
+          <path d="M59 34C53 37 54 43 59 40C61 38 61 36 60 34Z" fill="#64B5F6" />
         </svg>
       </div>
       <h1>Control System</h1>
     </div>
-    <p>Izaberite oblast ispod da vidite detalje usluga i cena</p>
-    <a class="call-btn" href="tel:0604383855">Pozovite: 060/438-3855</a>
+    <p>Klima uređaji, multi split sistemi i video nadzor</p>
   </header>
 
   <main>
-    <p class="section-heading">Šta radimo — kliknite na polje:</p>
+    <div id="home-view">
+      <h2 class="section-title">Naše usluge</h2>
 
-    <div class="selector-grid">
-      <button type="button" class="service-btn active" id="btn-klima" onclick="prikaziSekciju('klima')">
-        <span class="service-btn-title">Klima uređaji</span>
-        <span class="service-btn-sub">Klikni za cenovnik ugradnje</span>
-      </button>
+      <div class="services-grid">
+        <button type="button" class="service-card" onclick="otvoriUslugu('klima')">
+          <span class="service-card-title">Klima uređaji i servis</span>
+          <span class="service-card-desc">Kliknite za cene ugradnje 12, 18 i 24 BTU</span>
+        </button>
 
-      <button type="button" class="service-btn" id="btn-nadzor" onclick="prikaziSekciju('nadzor')">
-        <span class="service-btn-title">Video nadzor</span>
-        <span class="service-btn-sub">Klikni za opremu i brend</span>
-      </button>
+        <button type="button" class="service-card" onclick="otvoriUslugu('multisplit')">
+          <span class="service-card-title">Multi split</span>
+          <span class="service-card-desc">Kliknite za cenu po jedinici i uslove</span>
+        </button>
+
+        <button type="button" class="service-card" onclick="otvoriUslugu('nadzor')">
+          <span class="service-card-title">Video nadzor</span>
+          <span class="service-card-desc">Kliknite za Dahua sisteme</span>
+        </button>
+
+        <button type="button" class="service-card" onclick="otvoriUslugu('servis')">
+          <span class="service-card-title">Servis i održavanje</span>
+          <span class="service-card-desc">Kliknite za informacije o servisu</span>
+        </button>
+      </div>
     </div>
 
-    <section class="panel active" id="panel-klima">
-      <h2>Klima uređaji — cene ugradnje</h2>
-      <div class="price-row">
-        <div>
-          <span class="item-name">12.000 BTU</span>
-          <span class="item-sub">Uračunat materijal</span>
-        </div>
-        <span class="item-price">15.000 RSD</span>
+    <section class="detail-box" id="detail-klima">
+      <div class="detail-header">
+        <h2>Klima uređaji i servis — cenovnik ugradnje</h2>
+        <button type="button" class="back-btn" onclick="nazadNaUsluge()">Nazad</button>
       </div>
-      <div class="price-row">
+
+      <div class="price-item">
         <div>
-          <span class="item-name">18.000 BTU</span>
-          <span class="item-sub">Uračunat materijal</span>
+          <span class="price-name">12.000 BTU</span>
+          <span class="price-sub">Uračunat materijal</span>
         </div>
-        <span class="item-price">17.000 RSD</span>
+        <span class="price-val">15.000 RSD</span>
       </div>
-      <div class="price-row">
+
+      <div class="price-item">
         <div>
-          <span class="item-name">24.000 BTU</span>
-          <span class="item-sub">Uračunat materijal</span>
+          <span class="price-name">18.000 BTU</span>
+          <span class="price-sub">Uračunat materijal</span>
         </div>
-        <span class="item-price">19.000 RSD</span>
+        <span class="price-val">17.000 RSD</span>
       </div>
-      <div class="price-row">
+
+      <div class="price-item">
         <div>
-          <span class="item-name">Multi split</span>
-          <span class="item-sub">Cena po jedinici + materijal</span>
+          <span class="price-name">24.000 BTU</span>
+          <span class="price-sub">Uračunat materijal</span>
         </div>
-        <span class="item-price">10.000 RSD po jedinici + materijal</span>
+        <span class="price-val">19.000 RSD</span>
       </div>
     </section>
 
-    <section class="panel" id="panel-nadzor">
-      <h2>Video nadzor</h2>
-      <div class="brand-highlight">
-        Radimo sa <strong>Dahua</strong> brendom.
+    <section class="detail-box" id="detail-multisplit">
+      <div class="detail-header">
+        <h2>Multi split</h2>
+        <button type="button" class="back-btn" onclick="nazadNaUsluge()">Nazad</button>
       </div>
+
+      <div class="price-item">
+        <div>
+          <span class="price-name">Cena za multi split</span>
+          <span class="price-sub">10.000 RSD po jedinici uključujući i spoljnu jedinicu + materijal</span>
+        </div>
+        <span class="price-val">10.000 RSD / jedinici + materijal</span>
+      </div>
+    </section>
+
+    <section class="detail-box" id="detail-nadzor">
+      <div class="detail-header">
+        <h2>Video nadzor</h2>
+        <button type="button" class="back-btn" onclick="nazadNaUsluge()">Nazad</button>
+      </div>
+
+      <div class="dahua-box">
+        <div class="dahua-logo" aria-label="Dahua logo">
+          <span>DAHUA</span>
+        </div>
+        <p class="dahua-text">
+          Radimo <strong>Dahua</strong> sisteme video nadzora.
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-box" id="detail-servis">
+      <div class="detail-header">
+        <h2>Servis i održavanje</h2>
+        <button type="button" class="back-btn" onclick="nazadNaUsluge()">Nazad</button>
+      </div>
+
       <p>
-        Ugradnja i podešavanje video-nadzora sa Dahua opremom za kuće, stanove, lokale i poslovne prostore.
+        Redovan servis, čišćenje i provera klima uređaja i sistema video nadzora. Za dogovor termina pozovite <strong>060/438-3855</strong>.
       </p>
     </section>
 
-    <section class="contact-box">
-      <p>Kontakt telefon za dogovor i zakazivanje:</p>
-      <a class="phone-link" href="tel:0604383855">060/438-3855</a>
+    <section class="contact-section">
+      <h2>Kontakt</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="tel:0604383855">Telefon: 060/438-3855</a>
+        <a class="contact-link" href="https://www.instagram.com/control_system_vranje/" target="_blank" rel="noopener noreferrer">
+          Instagram: @control_system_vranje
+        </a>
+        <a class="contact-link" href="mailto:controlsystemvranje@gmail.com">
+          E-mail: controlsystemvranje@gmail.com
+        </a>
+      </div>
     </section>
   </main>
 
@@ -308,23 +409,24 @@ HTML
   </footer>
 
   <script>
-    function prikaziSekciju(sekcija) {
-      const btnKlima = document.getElementById('btn-klima');
-      const btnNadzor = document.getElementById('btn-nadzor');
-      const panelKlima = document.getElementById('panel-klima');
-      const panelNadzor = document.getElementById('panel-nadzor');
-
-      if (sekcija === 'klima') {
-        btnKlima.classList.add('active');
-        btnNadzor.classList.remove('active');
-        panelKlima.classList.add('active');
-        panelNadzor.classList.remove('active');
-      } else {
-        btnNadzor.classList.add('active');
-        btnKlima.classList.remove('active');
-        panelNadzor.classList.add('active');
-        panelKlima.classList.remove('active');
+    function otvoriUslugu(naziv) {
+      document.getElementById('home-view').style.display = 'none';
+      document.querySelectorAll('.detail-box').forEach(function (box) {
+        box.classList.remove('active');
+      });
+      var ciljani = document.getElementById('detail-' + naziv);
+      if (ciljani) {
+        ciljani.classList.add('active');
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nazadNaUsluge() {
+      document.querySelectorAll('.detail-box').forEach(function (box) {
+        box.classList.remove('active');
+      });
+      document.getElementById('home-view').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
