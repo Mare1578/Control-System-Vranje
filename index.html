@@ -1,0 +1,243 @@
+HTML
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control System | Klima uređaji i Video nadzor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+        }
+        /* Pozadinska slika + vodeni žig logotipa u pozadini */
+        header {
+            position: relative;
+            background: linear-gradient(rgba(10, 25, 47, 0.86), rgba(10, 25, 47, 0.92)), 
+                        url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #fff;
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            overflow: hidden;
+        }
+        /* Veliki diskretni logo u pozadini */
+        .bg-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 560px;
+            max-width: 90vw;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .main-logo {
+            width: 240px;
+            max-width: 75vw;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+        }
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: #00d2ff;
+        }
+        header p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+        .btn-call {
+            display: inline-block;
+            background-color: #00d2ff;
+            color: #0a192f;
+            padding: 16px 38px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.35);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn-call:hover {
+            background-color: #00a8cc;
+            transform: scale(1.05);
+        }
+        /* Sekcija sa uslugama */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 20px;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #0a192f;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #fff;
+            padding: 30px 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid #00d2ff;
+        }
+        .card h3 {
+            margin-bottom: 14px;
+            color: #0a192f;
+            font-size: 1.3rem;
+        }
+        .card p {
+            color: #555;
+            font-size: 0.96rem;
+        }
+        /* Kontakt sekcija */
+        .contact-section {
+            position: relative;
+            background-color: #0a192f;
+            color: #fff;
+            text-align: center;
+            padding: 65px 20px;
+            overflow: hidden;
+        }
+        .contact-section h2 {
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .phone-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00d2ff;
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 25px;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+        .phone-number:hover {
+            background: rgba(0, 210, 255, 0.1);
+        }
+        footer {
+            background-color: #06101e;
+            color: #888;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .phone-number { font-size: 1.65rem; }
+            .main-logo { width: 190px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Diskretni logo u pozadini (vodeni žig) -->
+        <svg class="bg-watermark" viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 46C52 38 58 32 66 32H82L91 20H129L138 32H154C162 32 168 38 168 46V74C162 84 162 96 168 106V118C168 126 162 132 154 132H66C58 132 52 126 52 118V46Z" fill="#ffffff"/>
+            <circle cx="110" cy="84" r="30" fill="#0a192f"/>
+            <circle cx="110" cy="84" r="22" fill="#ffffff"/>
+            <circle cx="110" cy="84" r="15" fill="#0a192f"/>
+            <circle cx="104" cy="78" r="4.5" fill="#ffffff"/>
+            <circle cx="153" cy="48" r="5" fill="#0a192f"/>
+            <circle cx="235" cy="84" r="54" stroke="#ffffff" stroke-width="11"/>
+            <circle cx="235" cy="84" r="10" fill="#ffffff"/>
+            <path d="M235 74C231 58 242 41 255 43C262 44 257 63 243 76Z" fill="#ffffff"/>
+            <path d="M244 79C258 70 277 75 279 88C280 95 260 96 244 87Z" fill="#ffffff"/>
+            <path d="M243 91C256 102 257 122 245 128C238 131 231 112 235 94Z" fill="#ffffff"/>
+            <path d="M231 93C224 109 205 116 196 107C191 101 206 88 225 86Z" fill="#ffffff"/>
+            <path d="M225 81C208 79 196 63 202 51C206 45 223 55 231 74Z" fill="#ffffff"/>
+        </svg>
+
+        <div class="header-content">
+            <!-- Glavni logo firme -->
+            <svg class="main-logo" viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M52 46C52 38 58 32 66 32H82L91 20H129L138 32H154C162 32 168 38 168 46V74C162 84 162 96 168 106V118C168 126 162 132 154 132H66C58 132 52 126 52 118V46Z" fill="#ffffff"/>
+                <circle cx="110" cy="84" r="30" fill="#0a192f"/>
+                <circle cx="110" cy="84" r="22" fill="#ffffff"/>
+                <circle cx="110" cy="84" r="15" fill="#0a192f"/>
+                <circle cx="104" cy="78" r="4.5" fill="#ffffff"/>
+                <circle cx="153" cy="48" r="5" fill="#0a192f"/>
+                <circle cx="235" cy="84" r="54" stroke="#ffffff" stroke-width="11"/>
+                <circle cx="235" cy="84" r="10" fill="#ffffff"/>
+                <path d="M235 74C231 58 242 41 255 43C262 44 257 63 243 76Z" fill="#ffffff"/>
+                <path d="M244 79C258 70 277 75 279 88C280 95 260 96 244 87Z" fill="#ffffff"/>
+                <path d="M243 91C256 102 257 122 245 128C238 131 231 112 235 94Z" fill="#ffffff"/>
+                <path d="M231 93C224 109 205 116 196 107C191 101 206 88 225 86Z" fill="#ffffff"/>
+                <path d="M225 81C208 79 196 63 202 51C206 45 223 55 231 74Z" fill="#ffffff"/>
+            </svg>
+
+            <h1>Control System</h1>
+            <p>Profesionalna ugradnja i servis klima uređaja, multi-split sistema i kompletnih rešenja za video nadzor.</p>
+            <a href="tel:+381604383855" class="btn-call">Pozovite: 060 / 438 - 3855</a>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2>Naše usluge</h2>
+        <div class="services-grid">
+            <div class="card">
+                <h3>Klima uređaji i servis</h3>
+                <p>Stručna montaža, redovan godišnji servis, dubinsko čišćenje i popravka svih vrsta split klima uređaja.</p>
+            </div>
+            <div class="card">
+                <h3>Multi-split sistemi</h3>
+                <p>Projektovanje i ugradnja multi-split klimatizacije za stanove, kuće i poslovne prostore.</p>
+            </div>
+            <div class="card">
+                <h3>Video nadzor</h3>
+                <p>Ugradnja i podešavanje savremenih IP i analognih kamera sa praćenjem uživo putem mobilnog telefona.</p>
+            </div>
+            <div class="card">
+                <h3>Projekti za video nadzor</h3>
+                <p>Izrada kompletne projektne dokumentacije i tehničkih rešenja za sisteme tehničke zaštite.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2>Kontaktirajte nas</h2>
+        <p>Za sve informacije, zakazivanje servisa ili izradu ponude pozovite:</p>
+        <a href="tel:+381604383855" class="phone-number">060 / 438 - 3855</a>
+        <p>Brz izlazak na teren • Garancija na izvedene radove</p>
+    </section>
+
+    <footer>
+        &copy; 2026 Control System. Sva prava zadržana.
+    </footer>
+
+</body>
+</html>
