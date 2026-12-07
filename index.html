@@ -4,7 +4,7 @@ HTML
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control System — Ugradnja klima i Dahua video-nadzor</title>
+  <title>Control System — Klima uređaji i Video nadzor</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,210 +14,318 @@ HTML
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background-color: #0b192c;
+      background-color: #091526;
       color: #f4f7fb;
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, #091424 0%, #132c4e 100%);
-      padding: 48px 20px;
+      background: linear-gradient(135deg, #07101d 0%, #122b4d 100%);
+      padding: 40px 20px 34px;
       text-align: center;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: rgba(30, 136, 229, 0.16);
+      border: 1px solid rgba(100, 181, 246, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
     header h1 {
-      font-size: 2.2rem;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
+      font-size: 2.1rem;
+      letter-spacing: 0.8px;
       color: #ffffff;
     }
 
     header p {
-      font-size: 1.05rem;
       color: #c7d6ea;
-      margin-bottom: 22px;
+      font-size: 1.02rem;
+      margin-bottom: 18px;
     }
 
-    .cta-btn {
+    .call-btn {
       display: inline-block;
       background-color: #1e88e5;
       color: #ffffff;
       text-decoration: none;
       font-weight: bold;
-      padding: 13px 26px;
-      border-radius: 6px;
-      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 7px;
     }
 
-    .cta-btn:hover {
+    .call-btn:hover {
       background-color: #1565c0;
     }
 
     main {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 36px 20px 56px;
+      padding: 32px 20px 56px;
     }
 
-    .card {
-      background-color: #12243d;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 26px;
+    .section-heading {
+      font-size: 1.2rem;
+      color: #90caf9;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
       margin-bottom: 24px;
     }
 
-    .card h2 {
-      font-size: 1.45rem;
-      margin-bottom: 16px;
+    @media (max-width: 640px) {
+      .selector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #11233c;
+      border: 2px solid rgba(144, 202, 249, 0.25);
+      border-radius: 12px;
+      padding: 20px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .service-btn:hover {
+      border-color: #64b5f6;
+      background-color: #162c4b;
+    }
+
+    .service-btn.active {
+      border-color: #42a5f5;
+      background-color: #173257;
+      box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.25);
+    }
+
+    .service-btn-title {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .service-btn-sub {
+      display: block;
+      font-size: 0.92rem;
+      color: #b7c9e2;
+    }
+
+    .panel {
+      display: none;
+      background-color: #11233c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 1.4rem;
       color: #64b5f6;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
       padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .price-list {
-      list-style: none;
-    }
-
-    .price-list li {
+    .price-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       padding: 12px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       flex-wrap: wrap;
     }
 
-    .price-list li:last-child {
+    .price-row:last-child {
       border-bottom: none;
     }
 
-    .service-title {
+    .item-name {
       font-weight: bold;
       color: #ffffff;
     }
 
-    .service-desc {
+    .item-sub {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #b7c9e2;
-      margin-top: 2px;
     }
 
-    .price-tag {
+    .item-price {
       font-weight: bold;
       color: #90caf9;
-      font-size: 1.05rem;
-      white-space: nowrap;
+      font-size: 1.04rem;
     }
 
-    .note {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #b7c9e2;
+    .brand-highlight {
+      font-size: 1.15rem;
+      color: #ffffff;
+      background: rgba(30, 136, 229, 0.16);
+      border-left: 4px solid #42a5f5;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
 
     .contact-box {
       text-align: center;
-      background-color: #102036;
+      background-color: #0e1e34;
       border: 1px solid rgba(100, 181, 246, 0.35);
-      border-radius: 10px;
-      padding: 28px 20px;
-    }
-
-    .contact-box h2 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-      color: #ffffff;
+      border-radius: 12px;
+      padding: 24px 18px;
     }
 
     .phone-link {
       display: inline-block;
-      margin-top: 10px;
-      font-size: 1.5rem;
+      margin-top: 8px;
+      font-size: 1.45rem;
       font-weight: bold;
       color: #64b5f6;
       text-decoration: none;
     }
 
-    .phone-link:hover {
-      text-decoration: underline;
-    }
-
     footer {
       text-align: center;
-      padding: 20px;
-      font-size: 0.88rem;
+      padding: 18px;
+      font-size: 0.86rem;
       color: #9bb0cc;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Control System</h1>
-    <p>Profesionalna ugradnja klima-uređaja i sistemi video-nadzora (Dahua oprema)</p>
-    <a class="cta-btn" href="tel:0604383855">Pozovite: 060/438-3855</a>
+    <div class="logo-wrap">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="36" height="16" rx="4" stroke="#64B5F6" stroke-width="2.6" />
+          <line x1="12" y1="20" x2="36" y2="20" stroke="#90CAF9" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="35" r="5.5" stroke="#64B5F6" stroke-width="2.5" />
+          <circle cx="24" cy="35" r="2" fill="#90CAF9" />
+        </svg>
+      </div>
+      <h1>Control System</h1>
+    </div>
+    <p>Izaberite oblast ispod da vidite detalje usluga i cena</p>
+    <a class="call-btn" href="tel:0604383855">Pozovite: 060/438-3855</a>
   </header>
 
   <main>
-    <section class="card">
-      <h2>Ugradnja klima-uređaja — cenovnik</h2>
-      <ul class="price-list">
-        <li>
-          <div>
-            <span class="service-title">Klima-uređaj 12.000 BTU</span>
-            <span class="service-desc">Uračunat materijal za ugradnju</span>
-          </div>
-          <span class="price-tag">15.000 RSD</span>
-        </li>
-        <li>
-          <div>
-            <span class="service-title">Klima-uređaj 18.000 BTU</span>
-            <span class="service-desc">Uračunat materijal za ugradnju</span>
-          </div>
-          <span class="price-tag">17.000 RSD</span>
-        </li>
-        <li>
-          <div>
-            <span class="service-title">Klima-uređaj 24.000 BTU</span>
-            <span class="service-desc">Uračunat materijal za ugradnju</span>
-          </div>
-          <span class="price-tag">19.000 RSD</span>
-        </li>
-        <li>
-          <div>
-            <span class="service-title">Multi split sistemi</span>
-            <span class="service-desc">Cena po unutrašnjoj jedinici + materijal</span>
-          </div>
-          <span class="price-tag">10.000 RSD / jedinici + materijal</span>
-        </li>
-      </ul>
-      <p class="note">
-        Napomena: Ukoliko je cena za 18.000 BTU u vašem cenovniku drugačija od 17.000 RSD, taj broj se može izmeniti za nekoliko sekundi direktno u kodu.
-      </p>
+    <p class="section-heading">Šta radimo — kliknite na polje:</p>
+
+    <div class="selector-grid">
+      <button type="button" class="service-btn active" id="btn-klima" onclick="prikaziSekciju('klima')">
+        <span class="service-btn-title">Klima uređaji</span>
+        <span class="service-btn-sub">Klikni za cenovnik ugradnje</span>
+      </button>
+
+      <button type="button" class="service-btn" id="btn-nadzor" onclick="prikaziSekciju('nadzor')">
+        <span class="service-btn-title">Video nadzor</span>
+        <span class="service-btn-sub">Klikni za opremu i brend</span>
+      </button>
+    </div>
+
+    <section class="panel active" id="panel-klima">
+      <h2>Klima uređaji — cene ugradnje</h2>
+      <div class="price-row">
+        <div>
+          <span class="item-name">12.000 BTU</span>
+          <span class="item-sub">Uračunat materijal</span>
+        </div>
+        <span class="item-price">15.000 RSD</span>
+      </div>
+      <div class="price-row">
+        <div>
+          <span class="item-name">18.000 BTU</span>
+          <span class="item-sub">Uračunat materijal</span>
+        </div>
+        <span class="item-price">17.000 RSD</span>
+      </div>
+      <div class="price-row">
+        <div>
+          <span class="item-name">24.000 BTU</span>
+          <span class="item-sub">Uračunat materijal</span>
+        </div>
+        <span class="item-price">19.000 RSD</span>
+      </div>
+      <div class="price-row">
+        <div>
+          <span class="item-name">Multi split</span>
+          <span class="item-sub">Cena po jedinici + materijal</span>
+        </div>
+        <span class="item-price">10.000 RSD po jedinici + materijal</span>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Video-nadzor — Dahua oprema</h2>
+    <section class="panel" id="panel-nadzor">
+      <h2>Video nadzor</h2>
+      <div class="brand-highlight">
+        Radimo sa <strong>Dahua</strong> brendom.
+      </div>
       <p>
-        Radimo isporuku, ugradnju i podešavanje sistema video-nadzora sa pouzdanom
-        <strong>Dahua</strong> opremom za porodične kuće, stanove, lokale, magacine i poslovne objekte,
-        uz pregled kamera na telefonu i računaru.
+        Ugradnja i podešavanje video-nadzora sa Dahua opremom za kuće, stanove, lokale i poslovne prostore.
       </p>
     </section>
 
     <section class="contact-box">
-      <h2>Kontakt i dogovor</h2>
-      <p>Za zakazivanje ugradnje, savet i ponudu pozovite:</p>
+      <p>Kontakt telefon za dogovor i zakazivanje:</p>
       <a class="phone-link" href="tel:0604383855">060/438-3855</a>
     </section>
   </main>
 
   <footer>
-    Control System — Ugradnja klima-uređaja i video-nadzor
+    Control System
   </footer>
+
+  <script>
+    function prikaziSekciju(sekcija) {
+      const btnKlima = document.getElementById('btn-klima');
+      const btnNadzor = document.getElementById('btn-nadzor');
+      const panelKlima = document.getElementById('panel-klima');
+      const panelNadzor = document.getElementById('panel-nadzor');
+
+      if (sekcija === 'klima') {
+        btnKlima.classList.add('active');
+        btnNadzor.classList.remove('active');
+        panelKlima.classList.add('active');
+        panelNadzor.classList.remove('active');
+      } else {
+        btnNadzor.classList.add('active');
+        btnKlima.classList.remove('active');
+        panelNadzor.classList.add('active');
+        panelKlima.classList.remove('active');
+      }
+    }
+  </script>
 </body>
 </html>
