@@ -198,7 +198,7 @@ HTML
 
     .detail-panel {
       display: none;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto 28px;
       background-color: #ffffff;
       border-radius: 14px;
@@ -242,6 +242,23 @@ HTML
       background-color: #0e7ec9;
     }
 
+    /* Novi banner unutar kategorija */
+    .category-banner {
+      width: 100%;
+      margin-bottom: 22px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(15, 35, 60, 0.16);
+      border: 1px solid #d4e0ee;
+    }
+
+    .category-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
     .price-line {
       display: flex;
       justify-content: space-between;
@@ -274,7 +291,7 @@ HTML
       font-size: 1.05rem;
     }
 
-    /* Galerija uređaja (klime i kamere) */
+    /* Galerija uređaja sa tamnom pozadinom kako bi se beli uređaji i logo jasno videli */
     .product-showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -291,12 +308,12 @@ HTML
     }
 
     .product-item {
-      background-color: #ffffff;
-      border: 1px solid #dce6f2;
+      background: linear-gradient(145deg, #10253f 0%, #193659 100%);
+      border: 1px solid #264973;
       border-radius: 12px;
-      padding: 18px 16px;
+      padding: 22px 16px 18px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 35, 60, 0.04);
+      box-shadow: 0 8px 20px rgba(15, 35, 60, 0.15);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -307,35 +324,39 @@ HTML
       max-width: 100%;
       height: 195px;
       object-fit: contain;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     }
 
     .product-caption {
       font-weight: 700;
-      font-size: 1rem;
-      color: #0b223d;
+      font-size: 1.02rem;
+      color: #ffffff;
+      letter-spacing: 0.3px;
     }
 
     .dahua-showcase {
       display: flex;
       align-items: center;
       gap: 22px;
-      background-color: #ffffff;
-      border: 1px solid #dce6f2;
+      background: linear-gradient(145deg, #10253f 0%, #193659 100%);
+      border: 1px solid #264973;
       border-radius: 12px;
       padding: 18px 22px;
       flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(15, 35, 60, 0.15);
     }
 
     .dahua-logo-img {
       height: 52px;
       width: auto;
       object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
     }
 
     .dahua-info {
       font-size: 1.08rem;
-      color: #0b223d;
+      color: #ffffff;
       font-weight: 600;
     }
 
@@ -456,6 +477,10 @@ HTML
         <button type="button" class="back-button" onclick="backToServices()">Nazad na usluge</button>
       </div>
 
+      <div class="category-banner">
+        <img src="klima-banner.jpg" alt="Control System — Vrhunska klimatizacija za vaš dom i poslovni prostor" />
+      </div>
+
       <div class="price-line">
         <div>
           <span class="price-label">12.000 BTU</span>
@@ -512,6 +537,10 @@ HTML
       <div class="detail-top">
         <h3>Video nadzor</h3>
         <button type="button" class="back-button" onclick="backToServices()">Nazad na usluge</button>
+      </div>
+
+      <div class="category-banner">
+        <img src="nadzor-banner.jpg" alt="Control System — Vrhunski video nadzor i sistemi bezbednosti" />
       </div>
 
       <div class="dahua-showcase">
