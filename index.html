@@ -42,25 +42,24 @@ HTML
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-logo-pair::before {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 130px;
+      width: 260px;
+      height: 140px;
       border-radius: 999px;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
       pointer-events: none;
     }
 
-    .logo-icon {
+    .logo-emblem {
       position: relative;
       z-index: 1;
-      width: 78px;
-      height: 78px;
+      width: 215px;
+      height: auto;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
     }
 
@@ -145,9 +144,8 @@ HTML
         font-size: 2.1rem;
       }
 
-      .logo-icon {
-        width: 62px;
-        height: 62px;
+      .logo-emblem {
+        width: 175px;
       }
     }
 
@@ -352,20 +350,41 @@ HTML
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-logo-pair" aria-hidden="true">
-        <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="21" width="64" height="44" rx="10" fill="#ffffff" />
-          <path d="M25 21L30 12H50L55 21" fill="#ffffff" />
-          <circle cx="40" cy="43" r="14" fill="#17283c" />
-          <circle cx="40" cy="43" r="6" fill="#ffffff" />
-          <circle cx="60" cy="29" r="3.5" fill="#17283c" />
-        </svg>
-
-        <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="40" cy="40" r="33" fill="#ffffff" />
-          <path d="M40 34C40 19 53 16 53 27C53 34 48 37 40 37Z" fill="#17283c" />
-          <path d="M45 43C59 50 57 64 46 57C41 53 41 48 43 43Z" fill="#17283c" />
-          <path d="M35 43C21 50 23 64 34 57C39 53 39 48 37 43Z" fill="#17283c" />
-          <circle cx="40" cy="40" r="6" fill="#ffffff" stroke="#17283c" stroke-width="3" />
+        <svg class="logo-emblem" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="cs-logo-mask">
+              <rect width="220" height="120" fill="black" />
+              <!-- Telo kamere sa donjim spojem ka ventilatoru -->
+              <path d="M 30 30 H 96 A 18 18 0 0 1 114 48 V 74 C 114 96 130 108 158 112 H 30 A 18 18 0 0 1 12 94 V 48 A 18 18 0 0 1 30 30 Z" fill="white" />
+              <!-- Gornji deo kamere (tražilo) -->
+              <path d="M 37 30 L 44 17 A 5 5 0 0 1 48.5 14 H 77.5 A 5 5 0 0 1 82 17 L 89 30 Z" fill="white" />
+              <!-- Razmak oko prstena ventilatora da kamera glatko obavija prsten -->
+              <circle cx="164" cy="70" r="47" fill="black" />
+              <!-- Spoljašnji prsten ventilatora -->
+              <circle cx="164" cy="70" r="42" fill="white" />
+              <circle cx="164" cy="70" r="33" fill="black" />
+              <!-- 6 zakrivljenih lopatica ventilatora -->
+              <g fill="white">
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" />
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(60 164 70)" />
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(120 164 70)" />
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(180 164 70)" />
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(240 164 70)" />
+                <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(300 164 70)" />
+              </g>
+              <!-- Centralni deo ventilatora -->
+              <circle cx="164" cy="70" r="10.5" fill="black" />
+              <circle cx="164" cy="70" r="7.5" fill="white" />
+              <!-- Prsten objektiva kamere (providan izrez) -->
+              <circle cx="63" cy="69" r="27.5" fill="black" />
+              <circle cx="63" cy="69" r="20.5" fill="white" />
+              <!-- Odsjaj na objektivu -->
+              <path d="M 50 67 A 13 13 0 0 1 61 56" stroke="black" stroke-width="3.6" stroke-linecap="round" fill="none" />
+              <!-- Blic / indikator na kameri -->
+              <circle cx="101" cy="43" r="4.2" fill="black" />
+            </mask>
+          </defs>
+          <rect width="220" height="120" fill="#ffffff" mask="url(#cs-logo-mask)" />
         </svg>
       </div>
 
