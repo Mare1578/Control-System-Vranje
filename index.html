@@ -182,6 +182,33 @@ HTML
       box-shadow: 0 14px 28px rgba(15, 35, 60, 0.14);
     }
 
+    /* Admin kartica (skrivena dok se admin ne prijavi) */
+    .admin-card {
+      display: none;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+      border: 1px solid #f2d388;
+    }
+
+    .admin-card::before {
+      background-color: #e69500;
+    }
+
+    .admin-card.unlocked {
+      display: flex;
+    }
+
+    .admin-badge {
+      background-color: #e69500;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
     .card-title {
       font-size: 1.25rem;
       font-weight: 700;
@@ -242,7 +269,6 @@ HTML
       background-color: #0e7ec9;
     }
 
-    /* Novi banner unutar kategorija */
     .category-banner {
       width: 100%;
       margin-bottom: 22px;
@@ -291,7 +317,6 @@ HTML
       font-size: 1.05rem;
     }
 
-    /* Galerija uređaja sa tamnom pozadinom kako bi se beli uređaji i logo jasno videli */
     .product-showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,11 +385,242 @@ HTML
       font-weight: 600;
     }
 
+    /* Stilovi za dokument Potvrda o ugradnji */
+    .doc-paper {
+      background-color: #ffffff;
+      border: 1px solid #cfd8e3;
+      border-radius: 8px;
+      padding: 36px 40px;
+      color: #111827;
+      font-family: "Segoe UI", Arial, sans-serif;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .doc-paper {
+        padding: 22px 18px;
+      }
+    }
+
+    .doc-company {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .doc-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .doc-text {
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      color: #1f2937;
+    }
+
+    .doc-subhead {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 20px 0 12px;
+      color: #111827;
+    }
+
+    .doc-field-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .doc-field-row label {
+      font-size: 0.96rem;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .doc-input {
+      flex: 1;
+      min-width: 210px;
+      border: none;
+      border-bottom: 1.5px solid #374151;
+      background-color: #f8fafc;
+      padding: 4px 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: #0b223d;
+      font-weight: 600;
+      outline: none;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .doc-input:focus {
+      background-color: #eef6ff;
+      border-bottom-color: #1698f0;
+    }
+
+    .doc-signature-area {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stamp-signature-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sig-handwriting {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 1.75rem;
+      color: #1e3a8a;
+      transform: rotate(-4deg);
+      user-select: none;
+    }
+
+    .company-stamp {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    /* Sekcija za slanje mejlom i štampu */
+    .doc-actions-box {
+      background-color: #f0f6fc;
+      border: 1px solid #c9dff5;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .doc-actions-box h4 {
+      font-size: 1.05rem;
+      color: #0b223d;
+      margin-bottom: 12px;
+    }
+
+    .email-send-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      border: 1px solid #b8cde3;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      background-color: #ffffff;
+    }
+
+    .btn-send-email {
+      background-color: #1698f0;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-send-email:hover {
+      background-color: #0e7ec9;
+    }
+
+    .btn-print-doc {
+      background-color: #0b223d;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print-doc:hover {
+      background-color: #183a63;
+    }
+
+    /* Modal za lozinku */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 24, 41, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 26px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-size: 1.3rem;
+      color: #0b223d;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.92rem;
+      color: #52657d;
+      margin-bottom: 16px;
+    }
+
+    .modal-pass-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .modal-error {
+      color: #dc2626;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
     .contact-footer {
       background-color: #0c1f38;
       color: #ffffff;
       text-align: center;
-      padding: 36px 20px;
+      padding: 36px 20px 24px;
       margin-top: 24px;
     }
 
@@ -402,6 +658,49 @@ HTML
     .contact-pill:hover {
       background-color: #1698f0;
       border-color: #1698f0;
+    }
+
+    .admin-footer-bar {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-trigger-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .admin-trigger-btn:hover {
+      color: #ffffff;
+    }
+
+    /* Stilovi za štampanje / PDF export samo dokumenta */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-certificate,
+      #printable-certificate * {
+        visibility: visible;
+      }
+      #printable-certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 10px;
+      }
+      .doc-input {
+        background-color: transparent !important;
+        border-bottom: 1px solid #000000;
+      }
     }
   </style>
 </head>
@@ -467,6 +766,13 @@ HTML
         <button type="button" class="service-card" onclick="openService('projekti')">
           <span class="card-title">Projekti za video nadzor</span>
           <span class="card-desc">Izrada kompletne projektne dokumentacije i tehničkih rešenja za sisteme tehničke zaštite.</span>
+        </button>
+
+        <!-- Kartica vidljiva isključivo administratoru nakon prijave lozinkom -->
+        <button type="button" class="service-card admin-card" id="card-potvrda" onclick="requestPotvrdaAccess()">
+          <span class="admin-badge">Samo za administratora</span>
+          <span class="card-title">Potvrda o ugradnji</span>
+          <span class="card-desc">Popunjavanje potvrde o stručno izvedenoj montaži klima uređaja i slanje klijentu na e-mail.</span>
         </button>
       </div>
     </div>
@@ -571,7 +877,133 @@ HTML
         Izrada tehničkih rešenja i projektne dokumentacije za sisteme video nadzora. Za dogovor i konsultacije kontaktirajte nas na <strong>060/438-3855</strong>.
       </p>
     </section>
+
+    <!-- Panel sa dokumentom Potvrda o ugradnji -->
+    <section class="detail-panel" id="panel-potvrda">
+      <div class="detail-top">
+        <h3>Potvrda o ugradnji (Admin dokument)</h3>
+        <button type="button" class="back-button" onclick="backToServices()">Nazad na usluge</button>
+      </div>
+
+      <div class="doc-paper" id="printable-certificate">
+        <div class="doc-company">Control System Vranje</div>
+        <div class="doc-heading">POTVRDA O STRUČNO IZVEDENOJ MONTAŽI KLIMA UREĐAJA</div>
+
+        <p class="doc-text">
+          Ovom potvrdom preduzeće CONTROL SYSTEM Vranje potvrđuje da je izvršilo montažu klima uređaja u skladu sa važećim tehničkim propisima, pravilima struke i uputstvima proizvođača.
+        </p>
+
+        <p class="doc-text">
+          Montaža je obavljena uz primenu odgovarajućih postupaka, uključujući pravilno postavljanje unutrašnje i spoljne jedinice, izradu cevnih spojeva, vakuumiranje instalacije, proveru nepropusnosti spojeva, povezivanje elektroinstalacije i probni rad uređaja.
+        </p>
+
+        <div class="doc-subhead">Podaci o uređaju</div>
+
+        <div class="doc-field-row">
+          <label for="doc-model">Model klima uređaja:</label>
+          <input type="text" id="doc-model" class="doc-input" placeholder="Unesite model klime..." />
+        </div>
+
+        <div class="doc-field-row">
+          <label for="doc-sn-spoljna">Serijski broj spoljne jedinice:</label>
+          <input type="text" id="doc-sn-spoljna" class="doc-input" placeholder="Unesite serijski broj spoljne jedinice..." />
+        </div>
+
+        <div class="doc-field-row">
+          <label for="doc-sn-unutrasnja">Serijski broj unutrašnje jedinice:</label>
+          <input type="text" id="doc-sn-unutrasnja" class="doc-input" placeholder="Unesite serijski broj unutrašnje jedinice..." />
+        </div>
+
+        <div class="doc-field-row">
+          <label for="doc-datum-ugradnje">Datum ugradnje:</label>
+          <input type="text" id="doc-datum-ugradnje" class="doc-input" placeholder="npr. 08.12.2026." />
+        </div>
+
+        <div class="doc-field-row">
+          <label for="doc-lokacija">Lokacija ugradnje:</label>
+          <input type="text" id="doc-lokacija" class="doc-input" placeholder="Unesite adresu / grad ugradnje..." />
+        </div>
+
+        <div class="doc-subhead">Izjava izvođača</div>
+
+        <p class="doc-text">
+          Preduzeće CONTROL SYSTEM Vranje potvrđuje da je montaža izvršena stručno i u skladu sa pravilima struke.
+        </p>
+
+        <p class="doc-text">
+          Ova potvrda odnosi se isključivo na kvalitet izvršene usluge montaže i ne predstavlja fabričku garanciju proizvođača, niti zamenjuje uslove garancije koje daje proizvođač ili uvoznik uređaja.
+        </p>
+
+        <p class="doc-text">
+          Izvođač ne odgovara za buduće kvarove ili oštećenja uređaja nastala usled fabričkih nedostataka, nepravilnog korišćenja, neodržavanja, neovlašćenih intervencija, udara groma, oscilacija napona, elementarnih nepogoda ili drugih okolnosti.
+        </p>
+
+        <div class="doc-signature-area">
+          <div class="doc-text" style="margin-bottom: 0;">CONTROL SYSTEM Vranje</div>
+
+          <div class="stamp-signature-row">
+            <span>Ovlašćeno lice:</span>
+            <span class="sig-handwriting">Control System</span>
+
+            <!-- Okrugli pečat firme -->
+            <svg class="company-stamp" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="70" cy="70" r="64" fill="none" stroke="#1e3a8a" stroke-width="2.5" />
+              <circle cx="70" cy="70" r="59" fill="none" stroke="#1e3a8a" stroke-width="1" />
+              <circle cx="70" cy="70" r="40" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
+              <defs>
+                <path id="stamp-top-arc" d="M 22,70 A 48,48 0 1,1 118,70" />
+                <path id="stamp-bottom-arc" d="M 118,72 A 48,48 0 1,1 22,72" />
+              </defs>
+              <text fill="#1e3a8a" font-size="8.2" font-weight="700" letter-spacing="0.6">
+                <textPath href="#stamp-top-arc" startOffset="50%" text-anchor="middle">
+                  UGRADNJA I SERVIS KLIMA UREĐAJA
+                </textPath>
+              </text>
+              <text fill="#1e3a8a" font-size="8.2" font-weight="700" letter-spacing="0.8">
+                <textPath href="#stamp-bottom-arc" startOffset="50%" text-anchor="middle">
+                  VIDEO NADZOR • VRANJE
+                </textPath>
+              </text>
+              <text x="70" y="64" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Control</text>
+              <text x="70" y="77" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">System</text>
+              <text x="70" y="90" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">Vranje</text>
+            </svg>
+
+            <span class="sig-handwriting">Marko</span>
+          </div>
+
+          <div class="doc-field-row" style="max-width: 340px;">
+            <label for="doc-datum-izdavanja">Datum izdavanja:</label>
+            <input type="text" id="doc-datum-izdavanja" class="doc-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Slanje na mejl i štampanje -->
+      <div class="doc-actions-box">
+        <h4>Pošalji popunjenu potvrdu klijentu na e-mail</h4>
+        <div class="email-send-row">
+          <input type="email" id="client-email" class="email-input" placeholder="Unesite e-mail adresu klijenta..." />
+          <button type="button" class="btn-send-email" onclick="sendConfirmationEmail()">Pošalji na mejl</button>
+          <button type="button" class="btn-print-doc" onclick="window.print()">Sačuvaj PDF / Štampaj</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Modal za unos administratorske šifre -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-card">
+      <h3>Administratorski pristup</h3>
+      <p>Unesite šifru za pristup potvrdi o ugradnji:</p>
+      <input type="password" id="admin-password-input" class="modal-pass-input" placeholder="Unesite šifru..." onkeydown="if(event.key==='Enter') checkAdminPassword()" />
+      <div class="modal-error" id="admin-error-msg"></div>
+      <div class="modal-btns">
+        <button type="button" class="btn-send-email" onclick="checkAdminPassword()">Potvrdi</button>
+        <button type="button" class="btn-print-doc" onclick="closeAdminModal()">Otkaži</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="contact-footer">
     <h2>Kontaktirajte nas</h2>
@@ -584,10 +1016,37 @@ HTML
         E-mail: controlsystemvranje@gmail.com
       </a>
     </div>
+
+    <div class="admin-footer-bar">
+      <button type="button" class="admin-trigger-btn" id="admin-footer-btn" onclick="openAdminModal()">
+        Admin prijava
+      </button>
+    </div>
   </footer>
 
   <script>
+    var isAdminLoggedIn = false;
+    var pendingOpenPotvrda = false;
+
+    // Automatski upis današnjeg datuma u polje Datum izdavanja
+    (function setDefaultIssueDate() {
+      var today = new Date();
+      var dd = String(today.getDate()).padStart(2, "0");
+      var mm = String(today.getMonth() + 1).padStart(2, "0");
+      var yyyy = today.getFullYear();
+      var dateInput = document.getElementById("doc-datum-izdavanja");
+      if (dateInput) {
+        dateInput.value = dd + "." + mm + "." + yyyy + ".";
+      }
+    })();
+
     function openService(key) {
+      if (key === "potvrda" && !isAdminLoggedIn) {
+        pendingOpenPotvrda = true;
+        openAdminModal();
+        return;
+      }
+
       document.getElementById("services-overview").style.display = "none";
       document.querySelectorAll(".detail-panel").forEach(function (el) {
         el.classList.remove("active");
@@ -605,6 +1064,89 @@ HTML
       });
       document.getElementById("services-overview").style.display = "block";
       document.getElementById("services-overview").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function requestPotvrdaAccess() {
+      pendingOpenPotvrda = true;
+      openAdminModal();
+    }
+
+    function openAdminModal() {
+      document.getElementById("admin-error-msg").textContent = "";
+      document.getElementById("admin-password-input").value = "";
+      document.getElementById("admin-modal").classList.add("open");
+      setTimeout(function () {
+        document.getElementById("admin-password-input").focus();
+      }, 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+      pendingOpenPotvrda = false;
+    }
+
+    function checkAdminPassword() {
+      var entered = document.getElementById("admin-password-input").value;
+      if (entered === "marko2002") {
+        isAdminLoggedIn = true;
+        document.getElementById("card-potvrda").classList.add("unlocked");
+        document.getElementById("admin-footer-btn").textContent = "Admin režim aktivan (Potvrda o ugradnji)";
+        var shouldOpen = pendingOpenPotvrda;
+        closeAdminModal();
+        if (shouldOpen) {
+          openService("potvrda");
+        }
+      } else {
+        document.getElementById("admin-error-msg").textContent = "Pogrešna šifra. Pokušajte ponovo.";
+      }
+    }
+
+    function sendConfirmationEmail() {
+      var clientEmail = document.getElementById("client-email").value.trim();
+      if (!clientEmail) {
+        alert("Unesite e-mail adresu klijenta pre slanja.");
+        document.getElementById("client-email").focus();
+        return;
+      }
+
+      var model = document.getElementById("doc-model").value.trim() || "/";
+      var snSpoljna = document.getElementById("doc-sn-spoljna").value.trim() || "/";
+      var snUnutrasnja = document.getElementById("doc-sn-unutrasnja").value.trim() || "/";
+      var datumUgradnje = document.getElementById("doc-datum-ugradnje").value.trim() || "/";
+      var lokacija = document.getElementById("doc-lokacija").value.trim() || "/";
+      var datumIzdavanja = document.getElementById("doc-datum-izdavanja").value.trim() || "/";
+
+      var subject = "Potvrda o stručno izvedenoj montaži klima uređaja - Control System Vranje";
+
+      var bodyText =
+        "Control System Vranje\n" +
+        "POTVRDA O STRUČNO IZVEDENOJ MONTAŽI KLIMA UREĐAJA\n\n" +
+        "Ovom potvrdom preduzeće CONTROL SYSTEM Vranje potvrđuje da je izvršilo montažu klima uređaja u skladu sa važećim tehničkim propisima, pravilima struke i uputstvima proizvođača.\n\n" +
+        "Montaža je obavljena uz primenu odgovarajućih postupaka, uključujući pravilno postavljanje unutrašnje i spoljne jedinice, izradu cevnih spojeva, vakuumiranje instalacije, proveru nepropusnosti spojeva, povezivanje elektroinstalacije i probni rad uređaja.\n\n" +
+        "PODACI O UREĐAJU:\n" +
+        "- Model klima uređaja: " + model + "\n" +
+        "- Serijski broj spoljne jedinice: " + snSpoljna + "\n" +
+        "- Serijski broj unutrašnje jedinice: " + snUnutrasnja + "\n" +
+        "- Datum ugradnje: " + datumUgradnje + "\n" +
+        "- Lokacija ugradnje: " + lokacija + "\n\n" +
+        "IZJAVA IZVOĐAČA:\n" +
+        "Preduzeće CONTROL SYSTEM Vranje potvrđuje da je montaža izvršena stručno i u skladu sa pravilima struke.\n\n" +
+        "Ova potvrda odnosi se isključivo na kvalitet izvršene usluge montaže i ne predstavlja fabričku garanciju proizvođača, niti zamenjuje uslove garancije koje daje proizvođač ili uvoznik uređaja.\n\n" +
+        "Izvođač ne odgovara za buduće kvarove ili oštećenja uređaja nastala usled fabričkih nedostataka, nepravilnog korišćenja, neodržavanja, neovlašćenih intervencija, udara groma, oscilacija napona, elementarnih nepogoda ili drugih okolnosti.\n\n" +
+        "CONTROL SYSTEM Vranje\n" +
+        "Ovlašćeno lice: Marko\n" +
+        "Datum izdavanja: " + datumIzdavanja + "\n" +
+        "Kontakt: 060/438-3855 | controlsystemvranje@gmail.com";
+
+      var mailtoLink =
+        "mailto:" +
+        encodeURIComponent(clientEmail) +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(bodyText);
+
+      window.location.href = mailtoLink;
     }
   </script>
 </body>
