@@ -182,7 +182,6 @@ HTML
       box-shadow: 0 14px 28px rgba(15, 35, 60, 0.14);
     }
 
-    /* Admin kartica (skrivena dok se admin ne prijavi) */
     .admin-card {
       display: none;
       background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
@@ -466,34 +465,17 @@ HTML
     }
 
     .doc-signature-area {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      margin-top: 24px;
     }
 
-    .stamp-signature-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    .exact-seal-img {
+      max-width: 100%;
+      width: 440px;
+      height: auto;
+      display: block;
+      margin: 6px 0 12px;
     }
 
-    .sig-handwriting {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1.75rem;
-      color: #1e3a8a;
-      transform: rotate(-4deg);
-      user-select: none;
-    }
-
-    .company-stamp {
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
-    }
-
-    /* Sekcija za slanje mejlom i štampu */
     .doc-actions-box {
       background-color: #f0f6fc;
       border: 1px solid #c9dff5;
@@ -554,7 +536,6 @@ HTML
       background-color: #183a63;
     }
 
-    /* Modal za lozinku */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -679,7 +660,6 @@ HTML
       color: #ffffff;
     }
 
-    /* Stilovi za štampanje / PDF export samo dokumenta */
     @media print {
       body * {
         visibility: hidden;
@@ -768,7 +748,6 @@ HTML
           <span class="card-desc">Izrada kompletne projektne dokumentacije i tehničkih rešenja za sisteme tehničke zaštite.</span>
         </button>
 
-        <!-- Kartica vidljiva isključivo administratoru nakon prijave lozinkom -->
         <button type="button" class="service-card admin-card" id="card-potvrda" onclick="requestPotvrdaAccess()">
           <span class="admin-badge">Samo za administratora</span>
           <span class="card-title">Potvrda o ugradnji</span>
@@ -939,38 +918,11 @@ HTML
         </p>
 
         <div class="doc-signature-area">
-          <div class="doc-text" style="margin-bottom: 0;">CONTROL SYSTEM Vranje</div>
+          <div class="doc-text" style="margin-bottom: 4px;">CONTROL SYSTEM Vranje</div>
+          <div class="doc-text" style="margin-bottom: 4px;">Ovlašćeno lice:</div>
 
-          <div class="stamp-signature-row">
-            <span>Ovlašćeno lice:</span>
-            <span class="sig-handwriting">Control System</span>
-
-            <!-- Okrugli pečat firme -->
-            <svg class="company-stamp" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="70" cy="70" r="64" fill="none" stroke="#1e3a8a" stroke-width="2.5" />
-              <circle cx="70" cy="70" r="59" fill="none" stroke="#1e3a8a" stroke-width="1" />
-              <circle cx="70" cy="70" r="40" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
-              <defs>
-                <path id="stamp-top-arc" d="M 22,70 A 48,48 0 1,1 118,70" />
-                <path id="stamp-bottom-arc" d="M 118,72 A 48,48 0 1,1 22,72" />
-              </defs>
-              <text fill="#1e3a8a" font-size="8.2" font-weight="700" letter-spacing="0.6">
-                <textPath href="#stamp-top-arc" startOffset="50%" text-anchor="middle">
-                  UGRADNJA I SERVIS KLIMA UREĐAJA
-                </textPath>
-              </text>
-              <text fill="#1e3a8a" font-size="8.2" font-weight="700" letter-spacing="0.8">
-                <textPath href="#stamp-bottom-arc" startOffset="50%" text-anchor="middle">
-                  VIDEO NADZOR • VRANJE
-                </textPath>
-              </text>
-              <text x="70" y="64" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">Control</text>
-              <text x="70" y="77" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">System</text>
-              <text x="70" y="90" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">Vranje</text>
-            </svg>
-
-            <span class="sig-handwriting">Marko</span>
-          </div>
+          <!-- Identičan pečat i potpis sa tvoje slike (sačuvaj isečak kao pecat-potpis.png) -->
+          <img src="pecat-potpis.png" alt="Pečat i potpis Control System Vranje - Marko" class="exact-seal-img" />
 
           <div class="doc-field-row" style="max-width: 340px;">
             <label for="doc-datum-izdavanja">Datum izdavanja:</label>
@@ -979,7 +931,6 @@ HTML
         </div>
       </div>
 
-      <!-- Slanje na mejl i štampanje -->
       <div class="doc-actions-box">
         <h4>Pošalji popunjenu potvrdu klijentu na e-mail</h4>
         <div class="email-send-row">
@@ -991,7 +942,6 @@ HTML
     </section>
   </main>
 
-  <!-- Modal za unos administratorske šifre -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-card">
       <h3>Administratorski pristup</h3>
@@ -1028,7 +978,6 @@ HTML
     var isAdminLoggedIn = false;
     var pendingOpenPotvrda = false;
 
-    // Automatski upis današnjeg datuma u polje Datum izdavanja
     (function setDefaultIssueDate() {
       var today = new Date();
       var dd = String(today.getDate()).padStart(2, "0");
