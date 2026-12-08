@@ -274,25 +274,63 @@ HTML
       font-size: 1.05rem;
     }
 
+    /* Galerija uređaja (klime i kamere) */
+    .product-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid #e5ebf2;
+    }
+
+    @media (max-width: 600px) {
+      .product-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-item {
+      background-color: #ffffff;
+      border: 1px solid #dce6f2;
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 35, 60, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-item img {
+      max-width: 100%;
+      height: 195px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .product-caption {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0b223d;
+    }
+
     .dahua-showcase {
       display: flex;
       align-items: center;
-      gap: 18px;
-      background-color: #f4f7fb;
+      gap: 22px;
+      background-color: #ffffff;
       border: 1px solid #dce6f2;
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 22px;
       flex-wrap: wrap;
     }
 
-    .dahua-badge {
-      background-color: #c62828;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 2px;
-      padding: 10px 18px;
-      border-radius: 8px;
+    .dahua-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
     }
 
     .dahua-info {
@@ -354,16 +392,11 @@ HTML
           <defs>
             <mask id="cs-logo-mask">
               <rect width="220" height="120" fill="black" />
-              <!-- Telo kamere sa donjim spojem ka ventilatoru -->
               <path d="M 30 30 H 96 A 18 18 0 0 1 114 48 V 74 C 114 96 130 108 158 112 H 30 A 18 18 0 0 1 12 94 V 48 A 18 18 0 0 1 30 30 Z" fill="white" />
-              <!-- Gornji deo kamere (tražilo) -->
               <path d="M 37 30 L 44 17 A 5 5 0 0 1 48.5 14 H 77.5 A 5 5 0 0 1 82 17 L 89 30 Z" fill="white" />
-              <!-- Razmak oko prstena ventilatora da kamera glatko obavija prsten -->
               <circle cx="164" cy="70" r="47" fill="black" />
-              <!-- Spoljašnji prsten ventilatora -->
               <circle cx="164" cy="70" r="42" fill="white" />
               <circle cx="164" cy="70" r="33" fill="black" />
-              <!-- 6 zakrivljenih lopatica ventilatora -->
               <g fill="white">
                 <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" />
                 <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(60 164 70)" />
@@ -372,15 +405,11 @@ HTML
                 <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(240 164 70)" />
                 <path d="M 164 62 C 168 48 180 41 190 45 C 193 53 185 63 171 66 Z" transform="rotate(300 164 70)" />
               </g>
-              <!-- Centralni deo ventilatora -->
               <circle cx="164" cy="70" r="10.5" fill="black" />
               <circle cx="164" cy="70" r="7.5" fill="white" />
-              <!-- Prsten objektiva kamere (providan izrez) -->
               <circle cx="63" cy="69" r="27.5" fill="black" />
               <circle cx="63" cy="69" r="20.5" fill="white" />
-              <!-- Odsjaj na objektivu -->
               <path d="M 50 67 A 13 13 0 0 1 61 56" stroke="black" stroke-width="3.6" stroke-linecap="round" fill="none" />
-              <!-- Blic / indikator na kameri -->
               <circle cx="101" cy="43" r="4.2" fill="black" />
             </mask>
           </defs>
@@ -450,6 +479,18 @@ HTML
         </div>
         <span class="price-amount">19.000 RSD</span>
       </div>
+
+      <div class="product-showcase-grid">
+        <div class="product-item">
+          <img src="daikin.png" alt="Daikin klima uređaj" />
+          <span class="product-caption">Daikin klima uređaji</span>
+        </div>
+
+        <div class="product-item">
+          <img src="gree.png" alt="Gree klima uređaj" />
+          <span class="product-caption">Gree klima uređaji</span>
+        </div>
+      </div>
     </section>
 
     <section class="detail-panel" id="panel-multisplit">
@@ -474,8 +515,20 @@ HTML
       </div>
 
       <div class="dahua-showcase">
-        <div class="dahua-badge">DAHUA</div>
+        <img class="dahua-logo-img" src="dahua-logo.png" alt="Dahua Technology logo" />
         <p class="dahua-info">Radimo Dahua sisteme video nadzora.</p>
+      </div>
+
+      <div class="product-showcase-grid">
+        <div class="product-item">
+          <img src="kamera-bullet.png" alt="Dahua Bullet kamera" />
+          <span class="product-caption">Dahua Bullet kamera</span>
+        </div>
+
+        <div class="product-item">
+          <img src="kamera-dome.png" alt="Dahua Dome kamera" />
+          <span class="product-caption">Dahua Dome kamera</span>
+        </div>
       </div>
     </section>
 
