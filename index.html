@@ -520,6 +520,11 @@ HTML
       background-color: #0e7ec9;
     }
 
+    .btn-send-email:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .btn-print-doc {
       background-color: #0b223d;
       color: #ffffff;
@@ -1048,7 +1053,10 @@ HTML
     }
 
     function sendConfirmationEmail() {
+      var scriptUrl = "https://script.google.com/macros/s/AKfycbwnn0uexjnKC0nXOIV2EHk5NrsaDS6fWbhwD6FKBpAvMGVzWTZ2WuD576Cq62AAa1v8/exec";
       var clientEmail = document.getElementById("client-email").value.trim();
+      var statusBtn = document.querySelector(".btn-send-email");
+
       if (!clientEmail) {
         alert("Unesite e-mail adresu klijenta pre slanja.");
         document.getElementById("client-email").focus();
@@ -1084,15 +1092,34 @@ HTML
         "Datum izdavanja: " + datumIzdavanja + "\n" +
         "Kontakt: 060/438-3855 | controlsystemvranje@gmail.com";
 
-      var mailtoLink =
-        "mailto:" +
-        encodeURIComponent(clientEmail) +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(bodyText);
+      if (statusBtn) {
+        statusBtn.disabled = true;
+        statusBtn.textContent = "Šalje se...";
+      }
 
-      window.location.href = mailtoLink;
+      fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          to: clientEmail,
+          subject: subject,
+          body: bodyText
+        })
+      })
+        .then(function () {
+          alert("Potvrda je poslata sa adrese controlsystemvranje@gmail.com na " + clientEmail + ".");
+          document.getElementById("client-email").value = "";
+        })
+        .catch(function () {
+          alert("Došlo je do greške prilikom slanja. Proverite internet vezu i Apps Script link.");
+        })
+        .finally(function () {
+          if (statusBtn) {
+            statusBtn.disabled = false;
+            statusBtn.textContent = "Pošalji na mejl";
+          }
+        });
     }
   </script>
 </body>
